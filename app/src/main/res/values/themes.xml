@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.SmartExpenseSplitter" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.FinWise" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.FinWise.Splash" parent="Theme.SplashScreen">
+
+        <!-- Background -->
+        <item name="windowSplashScreenBackground">@color/primary_green</item>
+
+        <!-- Force empty splash icon -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/empty_splash</item>
+
+        <!-- Optional animation duration -->
+        <item name="windowSplashScreenAnimationDuration">50</item>
+
+        <!-- After splash -->
+        <item name="postSplashScreenTheme">@style/Theme.FinWise</item>
+
+    </style>
+
 </resources>
