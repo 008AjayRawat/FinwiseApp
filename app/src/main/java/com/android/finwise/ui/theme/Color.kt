@@ -10,6 +10,7 @@ val LightBackground = Color(0xFFE8F0EB)
 val lightGreenBackground = Color(0xFFF1FFF3)
 val LightGreen = Color(0xFFDFF7E2)
 val LettersAndIcons = Color(0xFF093030)
+val OceanBlue = Color(0xFF0068FF)
 val TextPrimary = Color(0xFF0B2E2A)
 val White = Color(0xFFFFFFFF)
 
