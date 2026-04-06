@@ -1,7 +1,6 @@
 package com.android.finwise.ui.components
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,9 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.android.finwise.ui.theme.LettersAndIcons
 import com.android.finwise.ui.theme.poppins
 
 @Composable
@@ -32,8 +32,8 @@ fun TotalBalanceOrExpenseView(
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                painter = painterResource(resId),
+            MultiColorIcon(
+                resId = resId,
                 contentDescription = null
             )
 
@@ -43,6 +43,8 @@ fun TotalBalanceOrExpenseView(
                 text = label,
                 fontFamily = poppins,
                 fontWeight = FontWeight.Normal,
+                fontSize = 12.sp,
+                color = LettersAndIcons,
             )
         }
 

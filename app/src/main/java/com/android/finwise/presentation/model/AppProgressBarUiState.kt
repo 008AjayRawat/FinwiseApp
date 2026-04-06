@@ -1,4 +1,4 @@
-package com.android.finwise.domain.model
+package com.android.finwise.presentation.model
 
 import androidx.compose.runtime.Stable
 

@@ -5,7 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.android.finwise.ui.navigation.AppNavHost
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.android.finwise.ui.navigation.RootNavGraph
 import com.android.finwise.ui.theme.FineWiseTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,10 +17,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         installSplashScreen()
         enableEdgeToEdge()
+        hideSystemNavigationBar()
         setContent {
             FineWiseTheme {
-                AppNavHost()
+                RootNavGraph()
             }
         }
     }
+
+    private fun hideSystemNavigationBar() {
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.navigationBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
 }

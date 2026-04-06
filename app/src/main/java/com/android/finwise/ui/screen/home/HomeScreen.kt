@@ -1,6 +1,7 @@
 package com.android.finwise.ui.screen.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,14 +9,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -24,17 +27,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.android.finwise.R
-import com.android.finwise.domain.model.AppProgressBarUiState
+import com.android.finwise.domain.model.Transaction
+import com.android.finwise.presentation.model.AppProgressBarUiState
+import com.android.finwise.presentation.model.TransactionFilter
 import com.android.finwise.ui.components.AppProgressBar
+import com.android.finwise.ui.components.AppScreenCurvedBackground
 import com.android.finwise.ui.components.MultiColorIcon
+import com.android.finwise.ui.components.SavingAndExpenseSummaryCard
 import com.android.finwise.ui.components.TotalBalanceOrExpenseView
+import com.android.finwise.ui.components.TransactionItem
 import com.android.finwise.ui.theme.LettersAndIcons
+import com.android.finwise.ui.theme.LightGreen
+import com.android.finwise.ui.theme.MainGreen
 import com.android.finwise.ui.theme.OceanBlue
-import com.android.finwise.ui.theme.PrimaryGreen
+import com.android.finwise.ui.theme.poppins
 
 @Preview
 @Composable
@@ -42,37 +54,90 @@ fun HomeScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = PrimaryGreen)
-            .padding(
-                WindowInsets.statusBars.asPaddingValues()
-            )
-            .padding(start = 36.dp, end = 36.dp, top = 24.dp)
-
+            .background(color = MainGreen)
+            .padding(WindowInsets.statusBars.asPaddingValues())
     ) {
-        HomeScreenTopBar()
 
-        Spacer(modifier = Modifier.height(40.dp))
-
-        HomeScreenBalanceView()
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        AppProgressBar(
-            AppProgressBarUiState(
-                progress = 0.5f,
-                amount = "$1,187.40",
-            )
+        HomeScreenTopBar(
+            modifier = Modifier
+                .padding(start = 28.dp, end = 28.dp, top = 24.dp)
         )
+
+        LazyColumn {
+            item {
+                Column(
+                    modifier = Modifier
+                        .padding(start = 28.dp, end = 28.dp, top = 40.dp)
+                ) {
+
+                    HomeScreenBalanceView()
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    AppProgressBar(
+                        AppProgressBarUiState(
+                            progress = 0.3f,
+                            amount = "$1,187.40",
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    HomeScreenExpenseSummaryInfo()
+
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(30.dp))
+
+                AppScreenCurvedBackground(
+                    modifier = Modifier.fillParentMaxHeight()
+                ) {
+
+                    SavingAndExpenseSummaryCard(
+                        modifier = Modifier.padding(20.dp)
+                    )
+
+                    HomeScreenTabs(
+                        selectedTab = TransactionFilter.MONTHLY,
+                        onSelectedTab = {},
+                        modifier = Modifier.padding(
+                            start = 20.dp,
+                            end = 20.dp
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    dummyTransactions.forEach { item ->
+                        Box(
+                            modifier = Modifier.padding(
+                                start = 20.dp, end = 20.dp, bottom = 20.dp
+                            )
+                        ) {
+                            TransactionItem(item)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(30.dp))
+
+                }
+            }
+
+        }
     }
 }
 
 @Composable
-fun HomeScreenTopBar() {
+fun HomeScreenTopBar(
+    modifier: Modifier = Modifier
+) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+
+        ) {
         Column {
             Text(
                 text = "Hi, Welcome Back",
@@ -125,4 +190,109 @@ fun HomeScreenBalanceView() {
         )
     }
 }
+
+@Composable
+fun HomeScreenExpenseSummaryInfo() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 5.dp, end = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        MultiColorIcon(
+            resId = R.drawable.ic_home_expense_checkbox,
+            contentDescription = null
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Text(
+            text = "30% of your expenses, looks good.",
+            fontFamily = poppins,
+            fontWeight = FontWeight.Normal,
+            fontSize = 14.sp,
+            color = LettersAndIcons,
+        )
+
+    }
+}
+
+@Composable
+fun HomeScreenTabs(
+    selectedTab: TransactionFilter,
+    onSelectedTab: (TransactionFilter) -> Unit,
+    modifier: Modifier = Modifier
+) {
+
+    val tabs = listOf(
+        TransactionFilter.DAILY,
+        TransactionFilter.WEEKLY,
+        TransactionFilter.MONTHLY
+    )
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(LightGreen)
+            .padding(8.dp),
+
+        ) {
+
+        tabs.forEach { tab ->
+
+            val isSelected = tab == selectedTab
+
+            Box(
+                modifier = Modifier
+                    .weight(1F)
+                    .clip(RoundedCornerShape(24.dp))
+                    .clickable { onSelectedTab(tab) }
+                    .background(
+                        if (isSelected) MainGreen
+                        else Color.Transparent
+                    )
+                    .padding(vertical = 12.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = tab.name.lowercase().replaceFirstChar { it.uppercase() },
+                    color = if (isSelected) Color.Black else Color.DarkGray,
+                    fontFamily = poppins,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 14.sp
+                )
+
+            }
+        }
+
+
+    }
+
+}
+
+val dummyTransactions = listOf(
+    Transaction(
+        title = "Salary",
+        amount = "$4.000,00",
+        type = "Salary",
+        date = "18:27 - April 30",
+        isPositive = true
+    ),
+    Transaction(
+        title = "Groceries",
+        amount = "-$100,00",
+        type = "Groceries",
+        date = "18:27 - April 30",
+        isPositive = false
+    ),
+    Transaction(
+        title = "Rent",
+        amount = "-$674,40",
+        type = "Rent",
+        date = "18:27 - April 30",
+        isPositive = false
+    )
+)
 

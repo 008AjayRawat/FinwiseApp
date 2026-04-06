@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.android.finwise.domain.model.AppProgressBarUiState
+import com.android.finwise.presentation.model.AppProgressBarUiState
 import com.android.finwise.ui.theme.poppins
 
 @Composable
@@ -28,8 +28,8 @@ fun AppProgressBar(
     state: AppProgressBarUiState,
     modifier: Modifier = Modifier
 ) {
-    val backgroundColor = Color(0xFFDDE5DF) // light green/gray
-    val progressColor = Color(0xFF003F3A)   // dark teal
+    val backgroundColor = Color(0xFFF1FFF3) // light green/gray
+    val progressColor = Color(0xFF052223)   // dark teal
 
     Box(
         modifier = modifier
