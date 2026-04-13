@@ -37,7 +37,7 @@ import com.android.finwise.ui.theme.poppins
 @Composable
 fun AuthScreen(
     onLogInClick: () -> Unit,
-    onSignUpnClick: () -> Unit,
+    onSignUpClick: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -64,14 +64,16 @@ fun AuthScreen(
 
                 AppTextField(
                     label = "Username Or Email",
-                    placeholder = "example@example.com"
+                    placeholder = "example@example.com",
+                    onValueChange = {}
                 )
 
                 Spacer(modifier = Modifier.height(40.dp))
 
                 PasswordTextField(
                     label = "Password",
-                    placeholder = "● ● ● ● ● ● ● ●"
+                    placeholder = "● ● ● ● ● ● ● ●",
+                    onValueChange = {}
                 )
 
                 Spacer(modifier = Modifier.height(60.dp))
@@ -101,7 +103,7 @@ fun AuthScreen(
 
                 SecondaryButton(
                     text = "Sign Up",
-                    onClick = onSignUpnClick,
+                    onClick = onSignUpClick,
                     modifier = Modifier
                         .width(210.dp)
                         .height(45.dp)

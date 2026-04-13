@@ -26,8 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.android.finwise.presentation.intent.WelcomeIntent
-import com.android.finwise.presentation.state.LaunchUiState
+import com.android.finwise.presentation.launch.intent.WelcomeIntent
+import com.android.finwise.presentation.launch.state.LaunchUiState
 import com.android.finwise.ui.components.FinWiseLogo
 import com.android.finwise.ui.components.PrimaryButton
 import com.android.finwise.ui.components.SecondaryButton

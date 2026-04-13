@@ -18,7 +18,9 @@ import com.android.finwise.ui.theme.LightGreen
 @Composable
 fun AppTextField(
     label: String,
-    placeholder: String
+    value: String = "",
+    placeholder: String,
+    onValueChange: (String) -> Unit
 ) {
 
     Text(
@@ -27,8 +29,8 @@ fun AppTextField(
     )
 
     OutlinedTextField(
-        value = "",
-        onValueChange = { },
+        value = value,
+        onValueChange = onValueChange,
         singleLine = true,
         shape = RoundedCornerShape(36.dp),
         prefix = { Spacer(modifier = Modifier.width(4.dp)) },

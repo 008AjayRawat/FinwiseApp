@@ -5,10 +5,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
-import com.android.finwise.presentation.state.LaunchUiState
+import com.android.finwise.presentation.launch.state.LaunchUiState
 import com.android.finwise.ui.screen.MainScreen
 import com.android.finwise.ui.screen.auth.AuthScreen
-import com.android.finwise.ui.screen.home.HomeScreen
+import com.android.finwise.ui.screen.auth.SignUpScreenRoute
 import com.android.finwise.ui.screen.launch.WelcomScreen
 import com.android.finwise.ui.screen.launch.SplashScreen
 
@@ -57,13 +57,15 @@ fun RootNavGraph() {
                             }
                         }
                     },
-                    onSignUpnClick = {
-                        navController.navigate(NavRoutes.Home.route) {
-                            popUpTo(AppNavGraph.Launch.graph) {
-                                inclusive = true
-                            }
-                        }
+                    onSignUpClick = {
+                        navController.navigate(NavRoutes.SignUp.route)
                     }
+                )
+            }
+
+            composable(route = NavRoutes.SignUp.route) {
+                SignUpScreenRoute(
+                    onSignUpSuccess = {}
                 )
             }
         }

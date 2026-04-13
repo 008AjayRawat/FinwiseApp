@@ -1,4 +1,4 @@
-package com.android.finwise.presentation.intent
+package com.android.finwise.presentation.launch.intent
 
 sealed class WelcomeIntent {
     object OnLoginClick : WelcomeIntent()

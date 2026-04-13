@@ -1,4 +1,4 @@
-package com.android.finwise.presentation.viewmodel.auth
+package com.android.finwise.presentation.auth.viewmodel
 
 import androidx.lifecycle.ViewModel
 
