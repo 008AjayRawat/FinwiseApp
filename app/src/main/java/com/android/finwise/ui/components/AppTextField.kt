@@ -39,7 +39,10 @@ fun AppTextField(
             focusedBorderColor = Color.Transparent,
             unfocusedBorderColor = Color.Transparent,
             focusedContainerColor = LightGreen,
-            unfocusedContainerColor = LightGreen
+            unfocusedContainerColor = LightGreen,
+            focusedTextColor = LettersAndIcons,
+            unfocusedTextColor = LettersAndIcons,
+            cursorColor = LettersAndIcons
         ),
         modifier = Modifier
             .fillMaxWidth()

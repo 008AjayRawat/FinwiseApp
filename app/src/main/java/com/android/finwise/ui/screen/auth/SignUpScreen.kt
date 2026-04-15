@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.finwise.presentation.auth.intent.SignUpIntent
@@ -38,7 +39,7 @@ import com.android.finwise.ui.theme.poppins
 
 @Composable
 fun SignUpScreenRoute(
-    viewModel: SignUpViewModel = viewModel(),
+    viewModel: SignUpViewModel = hiltViewModel(),
     onSignUpSuccess: () -> Unit
 ) {
 

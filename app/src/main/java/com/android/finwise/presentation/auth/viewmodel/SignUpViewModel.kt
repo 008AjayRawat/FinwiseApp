@@ -2,17 +2,24 @@ package com.android.finwise.presentation.auth.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.finwise.domain.auth.model.user.User
+import com.android.finwise.domain.auth.usecase.RegisterUserUseCase
 import com.android.finwise.presentation.auth.effect.SignUpEffect
 import com.android.finwise.presentation.auth.intent.SignUpIntent
 import com.android.finwise.presentation.auth.state.SignUpUiState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class SignUpViewModel : ViewModel() {
+@HiltViewModel
+class SignUpViewModel @Inject constructor(
+    private val registerUserUseCase: RegisterUserUseCase
+) : ViewModel() {
 
     private val _state = MutableStateFlow(SignUpUiState())
     val state: StateFlow<SignUpUiState> = _state
@@ -68,8 +75,29 @@ class SignUpViewModel : ViewModel() {
     }
 
     private fun onSubmit() {
-        viewModelScope.launch {
+        val currentState = _state.value
 
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
+
+            try {
+                val user = User(
+                    fullName = currentState.fullName,
+                    email = currentState.email,
+                    mobile = currentState.mobile,
+                    dob = currentState.dob,
+                    password = currentState.password
+                )
+
+                registerUserUseCase.invoke(user)
+
+                _effect.send(SignUpEffect.NavigateToHome)
+
+            } catch (e: Exception) {
+                _effect.send(SignUpEffect.ShowError("something went wrong"))
+            } finally {
+                _state.update { it.copy(isLoading = false) }
+            }
         }
     }
 
