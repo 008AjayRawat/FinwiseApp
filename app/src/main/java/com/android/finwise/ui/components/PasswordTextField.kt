@@ -23,6 +23,7 @@ import com.android.finwise.ui.theme.LightGreen
 @Composable
 fun PasswordTextField(
     label: String,
+    value: String = "",
     placeholder: String,
     onValueChange: (String) -> Unit
 ) {
@@ -34,7 +35,7 @@ fun PasswordTextField(
 
     // TODO: Add visibility toggle
     OutlinedTextField(
-        value = "",
+        value = value,
         onValueChange = onValueChange,
         singleLine = true,
         shape = RoundedCornerShape(36.dp),

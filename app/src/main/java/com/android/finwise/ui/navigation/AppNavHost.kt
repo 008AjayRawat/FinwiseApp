@@ -65,7 +65,13 @@ fun RootNavGraph() {
 
             composable(route = NavRoutes.SignUp.route) {
                 SignUpScreenRoute(
-                    onSignUpSuccess = {}
+                    onSignUpSuccess = {
+                        navController.navigate(NavRoutes.Home.route) {
+                            popUpTo(AppNavGraph.Launch.graph) {
+                                inclusive = true
+                            }
+                        }
+                    }
                 )
             }
         }

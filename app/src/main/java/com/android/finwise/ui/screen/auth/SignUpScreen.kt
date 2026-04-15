@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.android.finwise.presentation.auth.effect.SignUpEffect
 import com.android.finwise.presentation.auth.intent.SignUpIntent
 import com.android.finwise.presentation.auth.state.SignUpUiState
 import com.android.finwise.presentation.auth.viewmodel.SignUpViewModel
@@ -44,6 +45,17 @@ fun SignUpScreenRoute(
 ) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                is SignUpEffect.NavigateToHome -> onSignUpSuccess()
+                is SignUpEffect.ShowError -> {
+                    // Handle error, e.g., show a Toast or Snackbar
+                }
+            }
+        }
+    }
 
     SignUpScreen(
         state = state,
@@ -93,48 +105,55 @@ fun SignUpScreen(
 
                 AppTextField(
                     label = "Email",
+                    value = state.email,
                     placeholder = "example@example.com",
-                    onValueChange = {}
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                AppTextField(
-                    label = "Email",
-                    placeholder = "example@example.com",
-                    onValueChange = {}
+                    onValueChange = {
+                        onIntent(SignUpIntent.OnEmailChange(it))
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 AppTextField(
                     label = "Mobile Number",
+                    value = state.mobile,
                     placeholder = "+ 123 456 789",
-                    onValueChange = {}
+                    onValueChange = {
+                        onIntent(SignUpIntent.OnMobileChange(it))
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 AppTextField(
                     label = "Date of birth",
+                    value = state.dob,
                     placeholder = "DD / MM /YYY",
-                    onValueChange = {}
+                    onValueChange = {
+                        onIntent(SignUpIntent.OnDobChange(it))
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 PasswordTextField(
                     label = "Password",
+                    value = state.password,
                     placeholder = "● ● ● ● ● ● ● ●",
-                    onValueChange = {}
+                    onValueChange = {
+                        onIntent(SignUpIntent.OnPasswordChange(it))
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 PasswordTextField(
                     label = "Confirm Password",
+                    value = state.confirmPassword,
                     placeholder = "● ● ● ● ● ● ● ●",
-                    onValueChange = {}
+                    onValueChange = {
+                        onIntent(SignUpIntent.OnConfirmPasswordChange(it))
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
