@@ -1,11 +1,5 @@
 package com.android.finwise.presentation.auth.intent
 
-sealed class AuthIntent {
-    object OnLoginClick : AuthIntent()
-    object OnSignUpClick : AuthIntent()
-    object OnForgotPasswordClick : AuthIntent()
-}
-
 
 sealed class SignUpIntent {
     data class OnFullNameChange(val fullName: String) : SignUpIntent()

@@ -41,7 +41,7 @@ import com.android.finwise.ui.theme.poppins
 @Composable
 fun SignUpScreenRoute(
     viewModel: SignUpViewModel = hiltViewModel(),
-    onSignUpSuccess: () -> Unit
+    onNavigateToHome: () -> Unit
 ) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -49,7 +49,7 @@ fun SignUpScreenRoute(
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is SignUpEffect.NavigateToHome -> onSignUpSuccess()
+                is SignUpEffect.NavigateToHome -> onNavigateToHome()
                 is SignUpEffect.ShowError -> {
                     // Handle error, e.g., show a Toast or Snackbar
                 }
@@ -140,9 +140,11 @@ fun SignUpScreen(
                     label = "Password",
                     value = state.password,
                     placeholder = "● ● ● ● ● ● ● ●",
+                    isPasswordVisible = state.showPassword,
                     onValueChange = {
                         onIntent(SignUpIntent.OnPasswordChange(it))
-                    }
+                    },
+                    onTogglePasswordVisibility = {}
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -151,9 +153,11 @@ fun SignUpScreen(
                     label = "Confirm Password",
                     value = state.confirmPassword,
                     placeholder = "● ● ● ● ● ● ● ●",
+                    isPasswordVisible = state.showPassword,
                     onValueChange = {
                         onIntent(SignUpIntent.OnConfirmPasswordChange(it))
-                    }
+                    },
+                    onTogglePasswordVisibility = {}
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))

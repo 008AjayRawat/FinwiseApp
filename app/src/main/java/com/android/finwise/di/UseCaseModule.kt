@@ -1,6 +1,7 @@
 package com.android.finwise.di
 
 import com.android.finwise.domain.auth.repository.AuthRepository
+import com.android.finwise.domain.auth.usecase.AuthenticateUserUseCase
 import com.android.finwise.domain.auth.usecase.RegisterUserUseCase
 import dagger.Module
 import dagger.Provides
@@ -16,6 +17,13 @@ object UseCaseModule {
         authRepository: AuthRepository
     ): RegisterUserUseCase {
         return RegisterUserUseCase(authRepository)
+    }
+
+    @Provides
+    fun provideAuthenticateUserUseCase(
+        authRepository: AuthRepository
+    ): AuthenticateUserUseCase {
+        return AuthenticateUserUseCase(authRepository)
     }
 
 }

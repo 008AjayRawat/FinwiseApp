@@ -7,6 +7,7 @@ data class SignUpUiState(
     val dob: String = "",
     val password: String = "",
     val confirmPassword: String = "",
+    val showPassword: Boolean = false,
 
     val isLoading: Boolean = false,
     val error: String? = null,

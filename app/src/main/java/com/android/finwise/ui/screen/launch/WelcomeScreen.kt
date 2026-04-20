@@ -26,8 +26,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.android.finwise.presentation.launch.effect.WelcomeEffect
 import com.android.finwise.presentation.launch.intent.WelcomeIntent
-import com.android.finwise.presentation.launch.state.LaunchUiState
+import com.android.finwise.presentation.launch.viewmodel.WelcomeViewModel
 import com.android.finwise.ui.components.FinWiseLogo
 import com.android.finwise.ui.components.PrimaryButton
 import com.android.finwise.ui.components.SecondaryButton
@@ -35,10 +37,38 @@ import com.android.finwise.ui.theme.LettersAndIcons
 import com.android.finwise.ui.theme.PrimaryGreen
 import com.android.finwise.ui.theme.lightGreenBackground
 
+@Composable
+fun WelcomeScreenRoute(
+    viewModel: WelcomeViewModel = hiltViewModel(),
+    onNavigateToLogIn: () -> Unit,
+    onNavigateToSignUp: () -> Unit,
+    onNavigateToForgotPassword: () -> Unit
+) {
+
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                is WelcomeEffect.NavigateToLogin -> onNavigateToLogIn()
+
+                is WelcomeEffect.NavigateToSignUp -> onNavigateToSignUp()
+
+                is WelcomeEffect.NavigateToSignUpForgotPassword -> onNavigateToForgotPassword()
+
+                is WelcomeEffect.ShowError -> {
+                    // Handle error, e.g., show a Toast or Snackbar
+                }
+
+            }
+        }
+    }
+
+    WelcomeScreen(
+        onIntent = viewModel::onEvent
+    )
+}
 
 @Composable
-fun WelcomScreen(
-    state: LaunchUiState,
+fun WelcomeScreen(
     onIntent: (WelcomeIntent) -> Unit
 ) {
 

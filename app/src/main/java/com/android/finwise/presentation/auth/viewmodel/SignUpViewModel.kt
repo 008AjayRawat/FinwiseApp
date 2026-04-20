@@ -62,7 +62,7 @@ class SignUpViewModel @Inject constructor(
 
     private fun updateState(update: SignUpUiState.() -> SignUpUiState) {
         _state.update {
-            val newState = it.update().copy()
+            val newState = it.update()
             newState.copy(isSubmitEnabled = validate(newState))
         }
     }

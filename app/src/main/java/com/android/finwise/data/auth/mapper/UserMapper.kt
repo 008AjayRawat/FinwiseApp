@@ -13,3 +13,15 @@ fun User.toEntity(): UserEntity {
         password = password
     )
 }
+
+
+fun UserEntity.toDomain(): User {
+    return User(
+        id = id,
+        fullName = fullName,
+        email = email,
+        mobile = mobile,
+        dob = dob,
+        password = password
+    )
+}
